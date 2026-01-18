@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Find the Phone for You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <a href="#" onclick="goHome()">Home</a>
+    <a href="#" onclick="showPopular()">Popular</a>
+    <a href="#" onclick="showBudget()">Budget</a>
+    <a href="#" onclick="showFlagship()">Flagship</a>
+    <a href="#" onclick="showMidrange()">Midrange</a>
+  </div>
+
+  <!-- Hamburger -->
+  <div class="hamburger" onclick="toggleSidebar()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1>Find the Phone for You</h1>
+    <p>Smart comparisons. Honest stats. Your perfect match.</p>
+    <button onclick="scrollToCatalog()">Start Exploring</button>
+  </header>
+
+  <!-- Filters -->
+  <section class="filters">
+    <input type="text" id="searchBar" placeholder="Search by phone name..." onkeyup="searchPhones()">
+    <select id="brandFilter" onchange="filterPhones()">
+      <option value="">Select Brand</option>
+      <option value="Apple">Apple</option>
+      <option value="Samsung">Samsung</option>
+      <option value="Google">Google</option>
+      <option value="Xiaomi">Xiaomi</option>
+      <option value="OnePlus">OnePlus</option>
+      <option value="Oppo">Oppo</option>
+      <option value="Vivo">Vivo</option>
+      <option value="Huawei">Huawei</option>
+      <option value="Sony">Sony</option>
+      <option value="Motorola">Motorola</option>
+    </select>
+    <select id="priceFilter" onchange="filterPhones()">
+      <option value="">All Price Ranges</option>
+      <option value="budget">Budget (&lt;$300)</option>
+      <option value="mid">Mid-range ($300–$700)</option>
+      <option value="premium">Premium ($700–$1200)</option>
+      <option value="ultra">Ultra-premium ($1200+)</option>
+    </select>
+    <select id="typeFilter" onchange="filterPhones()">
+      <option value="">All Types</option>
+      <option value="gaming">Gaming</option>
+      <option value="normal">Normal</option>
+      <option value="camera">Camera-focused</option>
+    </select>
+  </section>
+
+  <!-- Catalog -->
+  <section id="catalog" class="catalog"></section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Hackwrist.inc  | Location: Istanbul, Turkey  | Contacts: thehackwrist@gmail.com</p>
+    <p>This website is not owned or affiliated with Apple, Samsung, Google, or any other brand.</p>
+    <a href="#" onclick="openModal('privacyModal')">Privacy Policy</a> |
+    <a href="#" onclick="openModal('agreementModal')">User Agreement</a>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacyModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('privacyModal')">&times;</span>
+      <h2>Privacy Policy</h2>
+      <p>We value your trust and are committed to protecting your privacy. This website does not collect sensitive personal information such as financial records, health data, or government identifiers. Any details you choose to share, such as search queries or preferences, are used solely to improve your browsing experience and help us provide relevant content.
+We may use cookies or similar technologies to enhance functionality, remember your settings, and analyze overall site traffic. These tools do not identify you personally and can be disabled through your browser if you prefer. We do not sell, rent, or trade your information with third parties. External links provided on this site may lead to other websites, and we are not responsible for their privacy practices.
+By using this website, you agree that your activity may be analyzed in aggregate form to improve services and user experience. Updates to this policy may occur from time to time, and changes will be posted here. We encourage you to review this page regularly to stay informed. If you do not agree with the terms outlined, please discontinue use of the site immediately.
+</p>
+    </div>
+  </div>
+
+  <!-- User Agreement Modal -->
+  <div id="agreementModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('agreementModal')">&times;</span>
+      <h2>User Agreement</h2>
+      <p>By accessing and using this website, you agree to the following terms and conditions. This site is provided for informational purposes only and does not constitute professional advice. We are not affiliated with or endorsed by any phone manufacturer or brand mentioned herein. All product names, logos, and trademarks belong to their respective owners.
+You agree not to misuse the site, attempt unauthorized access, or disrupt its functionality. We reserve the right to modify or discontinue services at any time without prior notice. While we strive to provide accurate and up‑to‑date information, we cannot guarantee that all content is free from errors or omissions, and we disclaim liability for any inaccuracies.
+Please note that some non‑personal data, such as browsing behavior or general preferences, may be used to improve your experience and deliver more relevant advertisements in the future. This information is analyzed in aggregate form and is never sold to third parties. By continuing to use the site, you consent to this limited use of data for personalization and advertising purposes.
+Your continued use of this website signifies acceptance of these terms. If you do not agree, please discontinue use immediately. This agreement may be updated periodically, and changes will be reflected here.
+
+Would you like me to also make a shorter “summary version” of both the Privacy Policy and User Agreement (like 2–3 sentences each) so they can appear as a preview in the footer, with the full text opening in the modal?
+</p>
+    </div>
+  </div>
+
+  <!-- Phone Detail Modal -->
+  <div id="phoneModal" class="modal">
+    <div class="modal-content phone-detail">
+      <span class="close" onclick="closeModal('phoneModal')">&times;</span>
+      <div class="detail-left" id="phoneStats"></div>
+      <div class="detail-right"><img id="phoneImage" alt="Phone image"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
